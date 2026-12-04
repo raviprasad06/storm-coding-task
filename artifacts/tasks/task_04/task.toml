@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "storm/task-04"
+version = "1.0.0"
+description = "Add timeout support or non-blocking mode to click.getchar"
+keywords = ["python", "click", "cli", "storm"]
+
+[metadata]
+task_id = "task_04"
+title = "Add timeout support or non-blocking mode to click.getchar"
+difficulty = "hard"
+category = "software_engineering"
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+release_tag = "8.5.1"
+affected_files = ["src/click/termui.py", "src/click/_termui_impl.py"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"

@@ -1,0 +1,41 @@
+{
+  "task_04": {
+    "structure_valid": true,
+    "issues": [],
+    "f2p": [
+      "tests/test_getchar_timeout_task.py::test_getchar_timeout"
+    ],
+    "p2p": [
+      "tests/test_termui.py",
+      "tests/test_utils/test_echo.py",
+      "tests/test_basic.py",
+      "tests/test_commands.py"
+    ],
+    "pre_f2p_rc": 1,
+    "pre_f2p_summary": "1 failed in 0.25s",
+    "pre_p2p_rc": 0,
+    "pre_p2p_summary": "476 passed, 25 skipped in 1.85s",
+    "post_all_rc": 0,
+    "post_all_summary": "477 passed, 25 skipped in 1.52s"
+  },
+  "task_05": {
+    "structure_valid": true,
+    "issues": [],
+    "f2p": [
+      "tests/test_progressbar_finish_message.py::test_progressbar_custom_finish_message",
+      "tests/test_progressbar_finish_message.py::test_progressbar_class_custom_finish_message"
+    ],
+    "p2p": [
+      "tests/test_termui.py",
+      "tests/test_basic.py",
+      "tests/test_commands.py",
+      "tests/test_info_dict.py"
+    ],
+    "pre_f2p_rc": 1,
+    "pre_f2p_summary": "2 failed in 0.14s",
+    "pre_p2p_rc": 0,
+    "pre_p2p_summary": "509 passed, 24 skipped in 1.04s",
+    "post_all_rc": 0,
+    "post_all_summary": "511 passed, 24 skipped in 0.94s"
+  }
+}

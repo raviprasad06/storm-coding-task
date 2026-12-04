@@ -1,0 +1,52 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..12a3d98 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -332,11 +332,13 @@ if t.TYPE_CHECKING:
+     class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):
+         choices: tuple[_ValueT_co, ...]
+         case_sensitive: bool
++        skip_validation: bool
+ else:
+ 
+     class ChoiceInfoDict(ParamTypeInfoDict):
+         choices: tuple[t.Any, ...]
+         case_sensitive: bool
++        skip_validation: bool
+ 
+ 
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+@@ -371,17 +373,23 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    skip_validation: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        skip_validation: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.skip_validation = skip_validation
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+             "choices": self.choices,
+             "case_sensitive": self.case_sensitive,
++            "skip_validation": self.skip_validation,
+             **super().to_info_dict(),
+         }
+ 
+@@ -469,6 +477,8 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 if normalized == normed_value
+             )
+         except StopIteration:
++            if self.skip_validation:
++                return t.cast("_ValueT_co", value)
+             self.fail(
+                 self.get_invalid_choice_message(value=value, ctx=ctx),
+                 param=param,

@@ -1,0 +1,5 @@
+{
+  "tests": [
+    "tests/test_getchar_timeout_task.py::test_getchar_timeout"
+  ]
+}

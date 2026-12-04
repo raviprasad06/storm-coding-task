@@ -1,0 +1,8 @@
+{
+  "tests": [
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_basic.py"
+  ]
+}

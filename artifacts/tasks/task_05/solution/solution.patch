@@ -1,0 +1,68 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..f893e19 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -59,6 +59,7 @@ class ProgressBar(t.Generic[V]):
+         color: bool | None = None,
+         update_min_steps: int = 1,
+         width: int = 30,
++        finish_message: str | None = None,
+     ) -> None:
+         self.fill_char = fill_char
+         self.empty_char = empty_char
+@@ -81,6 +82,7 @@ class ProgressBar(t.Generic[V]):
+ 
+         self.file = file
+         self.color = color
++        self.finish_message = finish_message
+         self.update_min_steps = update_min_steps
+         self._completed_intervals = 0
+         self.width: int = width
+@@ -150,7 +152,10 @@ class ProgressBar(t.Generic[V]):
+ 
+         if self.hidden or not self._is_atty:
+             return
+-        self.file.write(AFTER_BAR)
++        if self.finish_message is not None:
++            self.file.write(self.finish_message + AFTER_BAR)
++        else:
++            self.file.write(AFTER_BAR)
+         self.file.flush()
+ 
+     @property
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..ff3a19b 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -416,6 +416,7 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    finish_message: str | None = None,
+ ) -> ProgressBar[int]: ...
+ 
+ 
+@@ -437,6 +438,7 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    finish_message: str | None = None,
+ ) -> ProgressBar[V]: ...
+ 
+ 
+@@ -457,6 +459,7 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    finish_message: str | None = None,
+ ) -> ProgressBar[V]:
+     """This function creates an iterable context manager that can be used
+     to iterate over something while showing a progress bar.  It will
+@@ -596,6 +599,7 @@ def progressbar(
+         width=width,
+         color=color,
+         update_min_steps=update_min_steps,
++        finish_message=finish_message,
+     )
+ 
+ 

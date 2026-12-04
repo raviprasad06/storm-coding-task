@@ -1,0 +1,5 @@
+{
+  "tests": [
+    "tests/test_max_content_width_formatter.py::test_help_formatter_max_content_constraint"
+  ]
+}

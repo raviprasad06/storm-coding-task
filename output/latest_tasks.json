@@ -1,0 +1,369 @@
+{
+  "repository": "pallets/click",
+  "task_generation": {
+    "repository": "pallets/click",
+    "tasks": [
+      {
+        "task_id": "task_01",
+        "title": "Add custom error hook or message handler in ClickException",
+        "description": "Enhance click.exceptions.ClickException to support a custom message formatting callback or attribute so applications can intercept or customize how exception messages are displayed via ClickException.show().",
+        "rationale": "Allows downstream applications to wrap or format exception text consistently without needing custom subclassing for every exception type.",
+        "requirements": [
+          "Modify click.exceptions.ClickException to accept an optional format_func parameter in its __init__ method.",
+          "Ensure ClickException.format_message() utilizes this custom formatter if provided."
+        ],
+        "acceptance_criteria": [
+          "Raising a ClickException initialized with a custom format_func prints the formatted message correctly.",
+          "Existing tests for ClickException and subclasses continue to pass."
+        ],
+        "affected_files": [
+          "src/click/exceptions.py"
+        ],
+        "tests_to_add": [
+          "test_click_exception_custom_format_func"
+        ],
+        "difficulty": "easy"
+      },
+      {
+        "task_id": "task_02",
+        "title": "Add skip_validation parameter to Choice parameter type",
+        "description": "Add a skip_validation boolean parameter to click.types.Choice. When set to True, the choice type accepts any input value provided by the user while preserving the completion and documentation behaviors of Choice.",
+        "rationale": "Enables flexible options or arguments that provide suggestions or completions via Choice, but also permit arbitrary custom inputs.",
+        "requirements": [
+          "Update click.types.Choice.__init__ to accept skip_validation: bool = False.",
+          "Modify Choice.convert() to return the value directly without raising BadParameter when skip_validation is True."
+        ],
+        "acceptance_criteria": [
+          "Passing an unlisted string to an option using Choice(..., skip_validation=True) succeeds and returns the string.",
+          "Shell completion for the choice option still suggests the configured choices."
+        ],
+        "affected_files": [
+          "src/click/types.py"
+        ],
+        "tests_to_add": [
+          "test_choice_skip_validation"
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "task_id": "task_03",
+        "title": "Add max_content_width support to HelpFormatter",
+        "description": "Expose and respect an explicit maximum wrapping constraint in click.formatting.HelpFormatter when wrapping paragraphs or sections, complementing the existing width and max_width attributes.",
+        "rationale": "Improves formatting control for customized CLI help generation under varying terminal window dimensions.",
+        "requirements": [
+          "Ensure HelpFormatter respects an optional max_width or constraint parameter during text wrapping operations in formatting.py.",
+          "Update wrap_text function in src/click/formatting.py to correctly handle width bounds."
+        ],
+        "acceptance_criteria": [
+          "HelpFormatter correctly caps line lengths at max_width when configured.",
+          "All existing help formatting tests pass successfully."
+        ],
+        "affected_files": [
+          "src/click/formatting.py"
+        ],
+        "tests_to_add": [
+          "test_help_formatter_max_content_constraint"
+        ],
+        "difficulty": "easy"
+      },
+      {
+        "task_id": "task_04",
+        "title": "Add timeout support or non-blocking mode to click.getchar",
+        "description": "Enhance click.termui.getchar to support an optional timeout parameter on supported platforms to allow non-blocking or timed-out key/character reads.",
+        "rationale": "Enables interactive CLI tools to implement polling loops or exit on idle timeouts when waiting for single character user input.",
+        "requirements": [
+          "Update click.termui.getchar(echo: bool = False, timeout: float | None = None) -> str (and _getchar callable type) in src/click/termui.py to forward timeout to the underlying _termui_impl.getchar implementation.",
+          "Update both the Windows and POSIX getchar(echo: bool, timeout: float | None = None) implementations in src/click/_termui_impl.py to return an empty string '' when no input arrives within timeout seconds (using msvcrt.kbhit() polling on Windows and select.select() on POSIX), while preserving blocking behavior when timeout is None."
+        ],
+        "acceptance_criteria": [
+          "Calling click.getchar(timeout=0.05) returns '' without blocking when no input is available on both Windows and POSIX.",
+          "Normal interactive character input with timeout=None or available input works identically to existing behavior."
+        ],
+        "affected_files": [
+          "src/click/termui.py",
+          "src/click/_termui_impl.py"
+        ],
+        "tests_to_add": [
+          "test_getchar_timeout"
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "task_id": "task_05",
+        "title": "Add total progress customization to ProgressBar render_finish",
+        "description": "Add an option to click._termui_impl.ProgressBar to control whether the progress bar prints a newline or a custom finish message string upon completion via render_finish().",
+        "rationale": "Gives developers finer control over terminal output cleanup when progress bars finish executing in scripts.",
+        "requirements": [
+          "Update ProgressBar.__init__ in src/click/_termui_impl.py to accept finish_message: str | None = None and store self.finish_message.",
+          "Modify ProgressBar.render_finish() in src/click/_termui_impl.py to write self.finish_message (followed by a newline if needed) to self.file when provided and not hidden on a TTY.",
+          "Update click.progressbar() and its @t.overload signatures in src/click/termui.py to accept finish_message: str | None = None and pass it to ProgressBar."
+        ],
+        "acceptance_criteria": [
+          "Calling click.progressbar(..., finish_message='Done!') or ProgressBar(..., finish_message='Done!') outputs 'Done!' when render_finish() completes on a TTY stream.",
+          "Existing progress bar behavior remains unaltered when finish_message is None."
+        ],
+        "affected_files": [
+          "src/click/_termui_impl.py",
+          "src/click/termui.py"
+        ],
+        "tests_to_add": [
+          "test_progressbar_custom_finish_message"
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "mode": "gemini_api"
+  },
+  "quality": {
+    "is_valid": true,
+    "issues": [],
+    "checks": {
+      "valid_input": true,
+      "exact_task_count": true,
+      "required_fields": true,
+      "non_empty_fields": true,
+      "unique_task_ids": true,
+      "unique_titles": true,
+      "valid_difficulty": true,
+      "repository_exists": true,
+      "affected_files_exist": true
+    }
+  },
+  "harbor_packages": [
+    {
+      "task_id": "task_01",
+      "path": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\artifacts\\tasks\\task_01",
+      "harbor_verification": {
+        "lint": {
+          "exit_code": 0,
+          "findings": [],
+          "passed": true,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "nop_exit_code": 0,
+        "nop_stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:25 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 25s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_01-verify-nop-20261204-185609\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_01-verify-nop-20261204-185609`\n\n",
+        "nop_stderr": "",
+        "nop_reward": 0.0,
+        "nop_errors": 0,
+        "nop_completed_trials": 1,
+        "nop_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_01-verify-nop-20261204-185609\\result.json",
+        "nop_error_reason": null,
+        "oracle_exit_code": 0,
+        "oracle_stdout": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:24 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 24s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_01-verify-oracle-20261204-185643\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_01-verify-oracle-20261204-185643`\n\n",
+        "oracle_stderr": "",
+        "oracle_reward": 1.0,
+        "oracle_errors": 0,
+        "oracle_completed_trials": 1,
+        "oracle_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_01-verify-oracle-20261204-185643\\result.json",
+        "oracle_error_reason": null
+      },
+      "validation": {
+        "is_valid": true,
+        "structure_valid": true,
+        "test_verified": true,
+        "verification_status": "passed",
+        "issues": [],
+        "checks": {
+          "task_dir_exists": true,
+          "instruction_valid": true,
+          "task_toml_valid": true,
+          "dockerfile_valid": true,
+          "solution_valid": true,
+          "tests_valid": true,
+          "fail_to_pass_valid": true,
+          "pass_to_pass_valid": true,
+          "harbor_tests_verified": true
+        }
+      }
+    },
+    {
+      "task_id": "task_02",
+      "path": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\artifacts\\tasks\\task_02",
+      "harbor_verification": {
+        "lint": {
+          "exit_code": 0,
+          "findings": [],
+          "passed": true,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "nop_exit_code": 0,
+        "nop_stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:24 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 24s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_02-verify-nop\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_02-verify-nop`\n\n",
+        "nop_stderr": "",
+        "nop_reward": 0.0,
+        "nop_errors": 0,
+        "nop_completed_trials": 1,
+        "nop_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_02-verify-nop\\result.json",
+        "nop_error_reason": null,
+        "oracle_exit_code": 0,
+        "oracle_stdout": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:23 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 23s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_02-verify-oracle\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_02-verify-oracle`\n\n",
+        "oracle_stderr": "",
+        "oracle_reward": 1.0,
+        "oracle_errors": 0,
+        "oracle_completed_trials": 1,
+        "oracle_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_02-verify-oracle\\result.json",
+        "oracle_error_reason": null
+      },
+      "validation": {
+        "is_valid": true,
+        "structure_valid": true,
+        "test_verified": true,
+        "verification_status": "passed",
+        "issues": [],
+        "checks": {
+          "task_dir_exists": true,
+          "instruction_valid": true,
+          "task_toml_valid": true,
+          "dockerfile_valid": true,
+          "solution_valid": true,
+          "tests_valid": true,
+          "fail_to_pass_valid": true,
+          "pass_to_pass_valid": true,
+          "harbor_tests_verified": true
+        }
+      }
+    },
+    {
+      "task_id": "task_03",
+      "path": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\artifacts\\tasks\\task_03",
+      "harbor_verification": {
+        "lint": {
+          "exit_code": 0,
+          "findings": [],
+          "passed": true,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "nop_exit_code": 0,
+        "nop_stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:24 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 24s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_03-verify-nop\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_03-verify-nop`\n\n",
+        "nop_stderr": "",
+        "nop_reward": 0.0,
+        "nop_errors": 0,
+        "nop_completed_trials": 1,
+        "nop_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_03-verify-nop\\result.json",
+        "nop_error_reason": null,
+        "oracle_exit_code": 0,
+        "oracle_stdout": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:25 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 25s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_03-verify-oracle\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_03-verify-oracle`\n\n",
+        "oracle_stderr": "",
+        "oracle_reward": 1.0,
+        "oracle_errors": 0,
+        "oracle_completed_trials": 1,
+        "oracle_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_03-verify-oracle\\result.json",
+        "oracle_error_reason": null
+      },
+      "validation": {
+        "is_valid": true,
+        "structure_valid": true,
+        "test_verified": true,
+        "verification_status": "passed",
+        "issues": [],
+        "checks": {
+          "task_dir_exists": true,
+          "instruction_valid": true,
+          "task_toml_valid": true,
+          "dockerfile_valid": true,
+          "solution_valid": true,
+          "tests_valid": true,
+          "fail_to_pass_valid": true,
+          "pass_to_pass_valid": true,
+          "harbor_tests_verified": true
+        }
+      }
+    },
+    {
+      "task_id": "task_04",
+      "path": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\artifacts\\tasks\\task_04",
+      "harbor_verification": {
+        "lint": {
+          "exit_code": 0,
+          "findings": [],
+          "passed": true,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "nop_exit_code": 0,
+        "nop_stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:25 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 25s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_04-verify-nop\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_04-verify-nop`\n\n",
+        "nop_stderr": "",
+        "nop_reward": 0.0,
+        "nop_errors": 0,
+        "nop_completed_trials": 1,
+        "nop_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_04-verify-nop\\result.json",
+        "nop_error_reason": null,
+        "oracle_exit_code": 0,
+        "oracle_stdout": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:26 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 26s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_04-verify-oracle\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_04-verify-oracle`\n\n",
+        "oracle_stderr": "",
+        "oracle_reward": 1.0,
+        "oracle_errors": 0,
+        "oracle_completed_trials": 1,
+        "oracle_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_04-verify-oracle\\result.json",
+        "oracle_error_reason": null
+      },
+      "validation": {
+        "is_valid": true,
+        "structure_valid": true,
+        "test_verified": true,
+        "verification_status": "passed",
+        "issues": [],
+        "checks": {
+          "task_dir_exists": true,
+          "instruction_valid": true,
+          "task_toml_valid": true,
+          "dockerfile_valid": true,
+          "solution_valid": true,
+          "tests_valid": true,
+          "fail_to_pass_valid": true,
+          "pass_to_pass_valid": true,
+          "harbor_tests_verified": true
+        }
+      }
+    },
+    {
+      "task_id": "task_05",
+      "path": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\artifacts\\tasks\\task_05",
+      "harbor_verification": {
+        "lint": {
+          "exit_code": 0,
+          "findings": [],
+          "passed": true,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "nop_exit_code": 0,
+        "nop_stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:25 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 25s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_05-verify-nop\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_05-verify-nop`\n\n",
+        "nop_stderr": "",
+        "nop_reward": 0.0,
+        "nop_errors": 0,
+        "nop_completed_trials": 1,
+        "nop_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_05-verify-nop\\result.json",
+        "nop_error_reason": null,
+        "oracle_exit_code": 0,
+        "oracle_stdout": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:25 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 25s\nResults written to \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_05-verify-oracle\\result.json\nInspect results by running `harbor view \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs`\nShare results by running `harbor upload \nC:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-t\nask_05-verify-oracle`\n\n",
+        "oracle_stderr": "",
+        "oracle_reward": 1.0,
+        "oracle_errors": 0,
+        "oracle_completed_trials": 1,
+        "oracle_result_file": "C:\\Users\\ASUS\\OneDrive\\Desktop\\storm-coding-task\\storm-coding-task\\jobs\\storm-task_05-verify-oracle\\result.json",
+        "oracle_error_reason": null
+      },
+      "validation": {
+        "is_valid": true,
+        "structure_valid": true,
+        "test_verified": true,
+        "verification_status": "passed",
+        "issues": [],
+        "checks": {
+          "task_dir_exists": true,
+          "instruction_valid": true,
+          "task_toml_valid": true,
+          "dockerfile_valid": true,
+          "solution_valid": true,
+          "tests_valid": true,
+          "fail_to_pass_valid": true,
+          "pass_to_pass_valid": true,
+          "harbor_tests_verified": true
+        }
+      }
+    }
+  ]
+}

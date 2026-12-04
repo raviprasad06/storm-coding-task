@@ -1,0 +1,6 @@
+{
+  "tests": [
+    "tests/test_progressbar_finish_message.py::test_progressbar_custom_finish_message",
+    "tests/test_progressbar_finish_message.py::test_progressbar_class_custom_finish_message"
+  ]
+}

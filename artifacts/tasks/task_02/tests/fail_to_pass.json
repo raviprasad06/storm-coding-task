@@ -1,0 +1,6 @@
+{
+  "tests": [
+    "tests/test_choice_skip_validation.py::test_choice_skip_validation",
+    "tests/test_choice_skip_validation.py::test_choice_skip_validation_shell_completion"
+  ]
+}

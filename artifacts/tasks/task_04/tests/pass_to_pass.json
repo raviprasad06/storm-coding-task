@@ -1,0 +1,8 @@
+{
+  "tests": [
+    "tests/test_termui.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_basic.py",
+    "tests/test_commands.py"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "tests": [
+    "tests/test_click_exception_custom_format.py::test_click_exception_custom_format_func"
+  ]
+}

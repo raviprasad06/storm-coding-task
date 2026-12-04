@@ -1,0 +1,20 @@
+{
+  "task": {
+    "title": "List Analysis Tasks",
+    "difficulty": "beginner",
+    "topic": "lists",
+    "repository": "test",
+    "problem_statement": "Provide development tasks related to list operations based on beginner difficulty repository analysis.",
+    "requirements": [
+      "Generate exactly 5 tasks",
+      "Keep tasks unique",
+      "Make tasks relevant to lists and beginner level"
+    ],
+    "starter_code": "tasks = []",
+    "mode": "gemini_api"
+  },
+  "quality": {
+    "is_valid": true,
+    "issues": []
+  }
+}

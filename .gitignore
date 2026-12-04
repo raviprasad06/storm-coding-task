@@ -1,0 +1,42 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+.venv-harbor/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime logs & temporary scratch files
+logs/*.log
+*.tmp
+
+# Keep verified submission artifacts & Harbor results:
+# !artifacts/
+# !output/
+# !jobs/
+
+# Local cloned repositories
+repos/
+
+# Temporary Harbor execution data
+jobs/
+output/harbor_nop/
+output/harbor_oracle/
